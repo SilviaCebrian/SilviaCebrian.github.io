@@ -2,19 +2,23 @@
 const MANIFEST = 'flutter-app-manifest';
 const TEMP = 'flutter-temp-cache';
 const CACHE_NAME = 'flutter-app-cache';
-const RESOURCES = {
-  "assets/AssetManifest.json": "19b75804675240571263f3151c982218",
+
+const RESOURCES = {"assets/AssetManifest.bin": "c37c6fcc9ecd8d79eabe0e489b8c0da1",
+"assets/AssetManifest.bin.json": "4b0149c587853f3bdd26512ddb38134f",
+"assets/AssetManifest.json": "36325390aa17f84ab32c80f80423dea8",
 "assets/assets/fonts/Boogaloo-Regular.ttf": "674e6a030ef6967f601a4c50fbe07868",
-"assets/assets/fonts/Chilanka-Regular.ttf": "ba32e9863761cf72f378cc16b5123854",
 "assets/assets/fonts/Dangrek-Regular.ttf": "c1524d3470970db52cd77d99e0a6d4b7",
 "assets/assets/fonts/Questrial-Regular.ttf": "74a3a9121f919fdb9e61ee96b545ed1e",
 "assets/assets/icons/ai.png": "a216fa649e72c1b95814ef94f0a43839",
 "assets/assets/icons/ar.png": "e465183abdffee18501e732df90c636c",
+"assets/assets/icons/architecture_patterns.png": "e2fc3a195868e4a24b93c36f537880bc",
 "assets/assets/icons/bd.png": "2c7e2f72e37d354aca2c09d1309b392c",
 "assets/assets/icons/blockchain.png": "bd7ed82418dc15d63c975fdb331189e1",
 "assets/assets/icons/code.png": "e7936e3004b373b5a997e6ba9ec26867",
 "assets/assets/icons/design.png": "5576cf597635514e88d503d64766a252",
+"assets/assets/icons/firebase.png": "25580cb32b759dfda5077829e32397a1",
 "assets/assets/icons/flutter.png": "c64f7410951d9256ce7ee1331ec431ec",
+"assets/assets/icons/gestion.png": "8e628891e09c11f624ced15cb12213ee",
 "assets/assets/icons/github.png": "b928218902729f511f865ced4c561556",
 "assets/assets/icons/herramienta.png": "05f5b31752ea1fc1803ff914cd053dc2",
 "assets/assets/icons/linkedin.png": "2171a1933329fd80bdb2e1bb88035875",
@@ -23,82 +27,127 @@ const RESOURCES = {
 "assets/assets/icons/solidity.png": "6622ac79a9b56393a61754542e9c8831",
 "assets/assets/icons/traducir.png": "69b5a35c60375277a6349ab4c4c1da84",
 "assets/assets/icons/unity.png": "e60d6b5b2ba45edf60418e3540386c3b",
-"assets/assets/photos/flutter/aiju_platform/chat_bot_detail.png": "bc6ccc5138986e29373f1d924e01dcb5",
-"assets/assets/photos/flutter/aiju_platform/demo_info.png": "ad155d3c040c1e4fc5d729059753c532",
-"assets/assets/photos/flutter/aiju_platform/feeling_recognition.png": "503a2dd6276501c632727a0e33547de8",
-"assets/assets/photos/flutter/aiju_platform/google_ai_recognition_2021.png": "61075a508de47f0484518f65d276742d",
-"assets/assets/photos/flutter/aiju_platform/image_recognition.png": "16659841b71087c147674138761a107a",
-"assets/assets/photos/flutter/aiju_platform/init.png": "de22ba3a4d93963522caea91d804062e",
-"assets/assets/photos/flutter/aiju_platform/init_2.png": "8ff2d5444fb29e89f6c77c1c70351a27",
-"assets/assets/photos/flutter/aiju_platform/login.png": "9725d18d0be77f65bf1cf6e4c4b1164c",
-"assets/assets/photos/flutter/aiju_platform/proyect_structure.png": "06ef007d140b941574e3407c8b1cef1a",
-"assets/assets/photos/flutter/listnology/categories.png": "2d99034d74d2b09261ba455cc0a7b056",
-"assets/assets/photos/flutter/listnology/create_share.png": "fb3d97636d97377140616968b1a2d52c",
-"assets/assets/photos/flutter/listnology/shopping_list.png": "8d58bb87a710523f9421926ebd2dc7cc",
-"assets/assets/photos/flutter/web_curriculum/preview_1.png": "8a4d96d3309f2b88183f08b868dd1598",
-"assets/assets/photos/flutter/web_curriculum/preview_2.png": "d4cf5ffaad0acb1a699d71dbe2089772",
-"assets/assets/photos/flutter/web_curriculum/preview_3.png": "58e53f499fccee38cce21294af8429b0",
+"assets/assets/icons/ux_ui.png": "f4a26e2e714d7ef2bb9f6b1a4c231c50",
+"assets/assets/icons/version_control_2.png": "4b5d2ae0f3dfee7b660985ddb63f5cad",
+"assets/assets/photos/flutter/aiju_platform/chat_bot_detail.png": "bcbf6e04c51df2697274c1b16211c324",
+"assets/assets/photos/flutter/aiju_platform/demo_info.png": "b81d0a863f4381b1269f756eb0e76559",
+"assets/assets/photos/flutter/aiju_platform/feeling_recognition.png": "5361f2766246b59c74d7fa02a4e9aacb",
+"assets/assets/photos/flutter/aiju_platform/google_ai_recognition_2021.png": "60ebd77385dfe6c3b9d06999706fe7fb",
+"assets/assets/photos/flutter/aiju_platform/image_recognition.png": "d4e6cc0814dc9b746d1654ffb9398a50",
+"assets/assets/photos/flutter/aiju_platform/init.png": "849f4f7b2da23f574b7d22a0b036dae4",
+"assets/assets/photos/flutter/aiju_platform/init_2.png": "a9d2128fb166361f7ba19f46f8332935",
+"assets/assets/photos/flutter/aiju_platform/login.png": "218b9ae6ae02a75b0d925ffe286bc24a",
+"assets/assets/photos/flutter/aiju_platform/proyect_structure.png": "7d77eda3790f84870426552a3c3b6e85",
+"assets/assets/photos/flutter/inmertech/0_login.jpg": "97c3e0cde408ec8dfa837040f0c5ffae",
+"assets/assets/photos/flutter/inmertech/10_ia_admin.jpg": "a108d9b631f40dbfceaa689a9dbfdedb",
+"assets/assets/photos/flutter/inmertech/11_ceo_ciudad.jpg": "4a7e2ca06f6b17205a96824df12dadd5",
+"assets/assets/photos/flutter/inmertech/12_ceo_panel.jpg": "f69645a5c6a7ea1167c711e9b8933e88",
+"assets/assets/photos/flutter/inmertech/1_portal_page.jpg": "e234f8cb118a3e5e930df7588c79db44",
+"assets/assets/photos/flutter/inmertech/2_game_detail.jpg": "03b45513e965a5a3112ae63b4e8ddb3c",
+"assets/assets/photos/flutter/inmertech/3_reporting_pdf.jpg": "0699f9533f3a9a34b2cc0dabb5ad2c34",
+"assets/assets/photos/flutter/inmertech/4_sim_preview.jpg": "e684388ae599d5dab86ad55d5137ef16",
+"assets/assets/photos/flutter/inmertech/5_visual_novel_preview.jpg": "b8ea49308419600653732e7478240b6a",
+"assets/assets/photos/flutter/inmertech/6_decision_view.jpg": "1139a032fe19d363910c141b39e88a83",
+"assets/assets/photos/flutter/inmertech/7_example_event.jpg": "93610b41f1b6d36afc691f58e79f0b64",
+"assets/assets/photos/flutter/inmertech/8_results_view.jpg": "9c272a1dfd50d7f2ef219d3c93564084",
+"assets/assets/photos/flutter/inmertech/9_ia_chat.jpg": "31e339a0550487c2e06c77d47723b584",
+"assets/assets/photos/flutter/liflow/0_tasks.jpg": "3c421522195fd57253d7790e4c6173b8",
+"assets/assets/photos/flutter/liflow/1_pomodoro.jpg": "a6170b0f3b92d26723507e917ca1ba7a",
+"assets/assets/photos/flutter/liflow/2_voice.jpg": "4d723041647c57dd4cd105f9df34b6c2",
+"assets/assets/photos/flutter/liflow/3_new_task.jpg": "fa02656a085f1dd5a976f9606365f7c7",
+"assets/assets/photos/flutter/liflow/4_other_avatar.jpg": "41ce6dc79318adbd698efe9d67b538a1",
+"assets/assets/photos/flutter/liflow/5_settings.jpg": "571bf01950a51be7f048a2e8b3797f21",
+"assets/assets/photos/flutter/listnology/categories.png": "6dadf7436ea61bbcc4be8724b651c39c",
+"assets/assets/photos/flutter/listnology/create_share.png": "78840e4939f9769071c4673c803098e8",
+"assets/assets/photos/flutter/listnology/shopping_list.png": "e10d953f4da7abb924b3f893b5c3a4bf",
+"assets/assets/photos/flutter/petit/chat_global.png": "4ff6b8b1d72da53446ddbd9b38172b14",
+"assets/assets/photos/flutter/petit/chat_group.png": "0cc9652eb271aeb437852457e47580b9",
+"assets/assets/photos/flutter/petit/chat_person.png": "2baa5ba04f64bfdbe1ad86cb3c02717c",
+"assets/assets/photos/flutter/petit/edit_profile.png": "3d504433c987ea115616ce286d740dec",
+"assets/assets/photos/flutter/petit/event.png": "6d6cd9841fc1ef82e2e0da08c3a922f7",
+"assets/assets/photos/flutter/petit/login.png": "b8109352df67f992a6a5de790c56b160",
+"assets/assets/photos/flutter/petit/pincode.png": "7b18c2151e60d4942eeabbf67625db97",
+"assets/assets/photos/flutter/petit/profile.png": "0dc0b5a0804dc718a2abd8ac5fe3871a",
+"assets/assets/photos/flutter/petit/ranking.png": "a3b4686ed0f380e52b8d59e2a4a1b360",
+"assets/assets/photos/flutter/petit/settings.png": "dc6142aa4f32ff632b03522c09d0eab9",
+"assets/assets/photos/flutter/petit/sign_up.png": "31debf8635ed68560841f9d88c380611",
+"assets/assets/photos/flutter/petit/voting.png": "f9795bee0ba49ca506863ffaa71220ed",
+"assets/assets/photos/flutter/web_curriculum/preview_1.png": "e8af00d51de31b86ef62f042543dadee",
+"assets/assets/photos/flutter/web_curriculum/preview_2.png": "18eff946a33051e7790fb4f664d2042f",
+"assets/assets/photos/flutter/web_curriculum/preview_3.png": "e6c83aafae6a4514bd7515891407d1b2",
 "assets/assets/photos/keyboard.jpg": "a2c11a15ab1ae5720d20e21c7d2e56a1",
-"assets/assets/photos/me.png": "e3216ea67531c18de80bcdf42be28cc4",
-"assets/assets/photos/solidity/fuguland/contract.png": "fd3051c88a7a481b9555661597e439dd",
-"assets/assets/photos/solidity/fuguland/fugus.png": "3f61cb38b523946e84068a06d65394ab",
-"assets/assets/photos/solidity/fuguland/whitepaper_pvp.png": "0696ae2f3399b3b983a60afcc66fe21c",
-"assets/assets/photos/unity/app_emotions/preview_1.png": "334d9eb9bc44fd93ef0376674dc368dd",
-"assets/assets/photos/unity/app_emotions/preview_2.png": "10be366c14b9dcdc159b2c5c11424987",
-"assets/assets/photos/unity/app_emotions/preview_3.png": "ae315425c2b2f48268321c7c9bde2c45",
-"assets/assets/photos/unity/clips_ar/preview_1.png": "f84f7ff62e95f5ec41b667e9aa0ccf07",
-"assets/assets/photos/unity/clips_ar/preview_2.png": "ccb215f683e085251d8c6a81fe35bea1",
-"assets/assets/photos/unity/clips_ar/preview_3.png": "6a3455af052113726e21679555dda09d",
-"assets/assets/photos/unity/dulk/preview_1.png": "b24f6093e6b655ca2e2f048439aee010",
-"assets/assets/photos/unity/dulk/preview_2.png": "f02710c37d12004f3c41e75407126d59",
-"assets/assets/photos/unity/dulk/preview_3.png": "2131f122dbc5fd48b8af589e4e553672",
-"assets/assets/photos/unity/intelect/preview_1.png": "d2d80a641a680424c7015edcfdac7c81",
-"assets/assets/photos/unity/intelect/preview_2.png": "64e47218189d71aba3f66bbb5d54d60e",
-"assets/assets/photos/unity/intelect/preview_3.png": "7f4c08c5ba63107d003ddb2b27a1f824",
-"assets/assets/photos/unity/samt_sudoe/preview_1.png": "5dce3f2889c427317381962c6edbae71",
-"assets/assets/photos/unity/samt_sudoe/preview_2.png": "c04e06274f6bff64259e5c6968f43a78",
-"assets/assets/photos/unity/samt_sudoe/preview_3.png": "a99a85f7fb35198d9640d83a4292bb14",
-"assets/assets/photos/unity/tranquill_app/preview_1.png": "e35e4d29a9b061a4ac5cc20522eaa42a",
-"assets/assets/photos/unity/tranquill_app/preview_2.png": "a1e7ca7420076c9933d6cb3ad2ce7422",
-"assets/assets/photos/unity/tranquill_app/preview_3.png": "d23b94a2cac3a77ad809287dd243d8ff",
-"assets/assets/photos/unity/unity_games_aiju/baby_susu.png": "82f34614f93729398af4ffd19c5bd852",
-"assets/assets/photos/unity/unity_games_aiju/bike.png": "0b1f9e8daa99c87d535757c9afdc2239",
-"assets/assets/photos/unity/unity_games_aiju/emotions.png": "ea589ca42652d524d4b8c5cc6884eb9b",
-"assets/assets/photos/unity/unity_games_aiju/paola_reina.png": "8b1a3e5cdefd7feaa7018c320e0d807b",
-"assets/assets/photos/unity/unity_games_aiju/puzzles_2D.png": "08d835f77124ffd4d450c79ac9811c2c",
-"assets/assets/photos/unity/unity_games_aiju/puzzles_2D.psd": "d6ec6819180ffeeca6b90db37c500ef8",
-"assets/assets/photos/unity/unity_games_aiju/puzzles_3D.png": "24caa23f28dd30f0babfabd4b498de7e",
-"assets/assets/photos/unity/unity_games_aiju/puzzles_3D_2.png": "593a60fc644fa874689f366e983778c2",
-"assets/assets/photos/unity/unity_games_aiju/tambor.png": "ec70c39db0b716bb57515874b6bd6c29",
-"assets/assets/photos/unity/unity_games_aiju/tambor_v2.png": "7696952394281c1840dbeb4f6ca19af4",
-"assets/dotenv": "cb2440a290a922a11079f2c1973b128b",
-"assets/FontManifest.json": "a2eb12b53fb4f2725e3fdd32ce3a1c92",
-"assets/fonts/MaterialIcons-Regular.otf": "95db9098c58fd6db106f1116bae85a0b",
-"assets/NOTICES": "33dd4b8830326efc9fe5064e2e54bf98",
-"assets/packages/cupertino_icons/assets/CupertinoIcons.ttf": "6d342eb68f170c97609e9da345464e5e",
-"assets/packages/font_awesome_flutter/lib/fonts/fa-brands-400.ttf": "99f29024aee8f4672a47cc3a81b9b84a",
-"assets/packages/font_awesome_flutter/lib/fonts/fa-regular-400.ttf": "48ce1bb8a42776caa951cb782d277730",
-"assets/packages/font_awesome_flutter/lib/fonts/fa-solid-900.ttf": "d8e9b6203ce2657c991f0b339ccb3a6d",
-"assets/shaders/ink_sparkle.frag": "7825efc395219746e7146d5d7f992017",
+"assets/assets/photos/me_2.jpeg": "585b54f42d30f8223539923a482a7042",
+"assets/assets/photos/solidity/fuguland/contract.png": "9050ae179035977336aed3e7a40f219d",
+"assets/assets/photos/solidity/fuguland/fugus.png": "4f70197d3fdcd6b077ff47991171037a",
+"assets/assets/photos/solidity/fuguland/whitepaper_pvp.png": "1dd69c81a2823224dc7ed75f5bf072bb",
+"assets/assets/photos/unity/app_emotions/preview_1.png": "4c930b262614e39562d5fb43785b74a7",
+"assets/assets/photos/unity/app_emotions/preview_2.png": "7a51ed04de0ef2615ba37744a5c666cc",
+"assets/assets/photos/unity/app_emotions/preview_3.png": "383c762e73b403dde0ec62d028220dc7",
+"assets/assets/photos/unity/clips_ar/preview_1.png": "b5bb7ba90597d57e98dd640f7d0a6f0c",
+"assets/assets/photos/unity/clips_ar/preview_2.png": "57656824130bb6ca47152e43195dcded",
+"assets/assets/photos/unity/clips_ar/preview_3.png": "87cea9d6682b04b40b22fcbecb7685ea",
+"assets/assets/photos/unity/dulk/preview_1.png": "e4c9d87a219dacf39b435483bbe40941",
+"assets/assets/photos/unity/dulk/preview_2.png": "b3e1166f43ec1d5c78c4a1530d33e575",
+"assets/assets/photos/unity/dulk/preview_3.png": "2c885699b8c5d3f965e3f7053286ded6",
+"assets/assets/photos/unity/intelect/preview_1.png": "0b5d576e4da61e1c360844c9618fb2e2",
+"assets/assets/photos/unity/intelect/preview_2.png": "901e48b9a15e727020d94c4b85ead14d",
+"assets/assets/photos/unity/intelect/preview_3.png": "83cc288aed39e82c70d00107fd2c9a7f",
+"assets/assets/photos/unity/samt_sudoe/preview_1.png": "48b523d2c8253b70ac055be3d9fc7459",
+"assets/assets/photos/unity/samt_sudoe/preview_2.png": "f66ec1e1db4a00cd13b86f658ae02e21",
+"assets/assets/photos/unity/samt_sudoe/preview_3.png": "3a5232ee46a76915fb2d0a0ea328495c",
+"assets/assets/photos/unity/tranquill_app/preview_1.png": "747e2360a24b81b65f5774474f32562f",
+"assets/assets/photos/unity/tranquill_app/preview_2.png": "a3c9aa67cfc4843af6e46c1707f82086",
+"assets/assets/photos/unity/tranquill_app/preview_3.png": "6689e9588d79fb170b7cb3546739cf94",
+"assets/assets/photos/unity/trycicle/datos.jpeg": "0d3338fec5df451c82f952df83f06c45",
+"assets/assets/photos/unity/trycicle/triciclo.png": "6cbea57e37627ef8a6ad7958a7aa227f",
+"assets/assets/photos/unity/trycicle/triciclo_nieve.png": "0bb14f5066790efca784e133a1065205",
+"assets/assets/photos/unity/unity_games_aiju/baby_susu.png": "ca7c829147e37a6d96f3ffe34be4c442",
+"assets/assets/photos/unity/unity_games_aiju/bike.png": "75d5219291d323efaeaf9f0c3f1c0076",
+"assets/assets/photos/unity/unity_games_aiju/emotions.png": "33e416dd537786f80ebf4cd3b1234c4b",
+"assets/assets/photos/unity/unity_games_aiju/paola_reina.png": "e9e78514e8dd7a90cf161db59f6ede31",
+"assets/assets/photos/unity/unity_games_aiju/puzzles_2D.png": "d796bb449c99ea8d1e314a8198e3f45c",
+"assets/assets/photos/unity/unity_games_aiju/puzzles_3D.png": "a7de2292aa9a93268f82af5bc584ff6a",
+"assets/assets/photos/unity/unity_games_aiju/puzzles_3D_2.png": "63adf9b49ee4a32cc6b85bf23732391d",
+"assets/assets/photos/unity/unity_games_aiju/tambor.png": "8aa468c9bddb71144c01fb09d8d709d2",
+"assets/assets/photos/unity/unity_games_aiju/tambor_v2.png": "b48fe985d886240314e0f4c9cdb169df",
+"assets/FontManifest.json": "674f97dfc402464f26e0eed097b65cec",
+"assets/fonts/MaterialIcons-Regular.otf": "f523ac4ca8afcf6983da188b5902d295",
+"assets/NOTICES": "44134bd4240ec97583fec08a16775025",
+"assets/packages/cupertino_icons/assets/CupertinoIcons.ttf": "825e75415ebd366b740bb49659d7a5c6",
+"assets/packages/font_awesome_flutter/lib/fonts/fa-brands-400.ttf": "143efd2a99d783dec929f385f863ddc0",
+"assets/packages/font_awesome_flutter/lib/fonts/fa-regular-400.ttf": "262525e2081311609d1fdab966c82bfc",
+"assets/packages/font_awesome_flutter/lib/fonts/fa-solid-900.ttf": "269f971cec0d5dc864fe9ae080b19e23",
+"assets/shaders/ink_sparkle.frag": "ecc85a2e95f5e9f53123dcaf8cb9b6ce",
+"canvaskit/canvaskit.js": "728b2d477d9b8c14593d4f9b82b484f3",
+"canvaskit/canvaskit.js.symbols": "27361387bc24144b46a745f1afe92b50",
+"canvaskit/canvaskit.wasm": "a37f2b0af4995714de856e21e882325c",
+"canvaskit/chromium/canvaskit.js": "8191e843020c832c9cf8852a4b909d4c",
+"canvaskit/chromium/canvaskit.js.symbols": "f7c5e5502d577306fb6d530b1864ff86",
+"canvaskit/chromium/canvaskit.wasm": "c054c2c892172308ca5a0bd1d7a7754b",
+"canvaskit/skwasm.js": "ea559890a088fe28b4ddf70e17e60052",
+"canvaskit/skwasm.js.symbols": "9fe690d47b904d72c7d020bd303adf16",
+"canvaskit/skwasm.wasm": "1c93738510f202d9ff44d36a4760126b",
 "favicon.png": "5dcef449791fa27946b3d35ad8803796",
+"flutter.js": "83d881c1dbb6d6bcd6b42e274605b69c",
+"flutter_bootstrap.js": "7c2c0efebe9e17f81f4bc752e2caf7af",
 "icons/Icon-192.png": "ac9a721a12bbc803b44f645561ecb1e1",
 "icons/Icon-512.png": "96e752610906ba2a93c65f8abe1645f1",
 "icons/Icon-maskable-192.png": "c457ef57daa1d16f64b27b786ec2ea3c",
 "icons/Icon-maskable-512.png": "301a7604d45b3e739efc881eb04896ea",
-"index.html": "5a0496cac65eb79c6e3da73222b7be3f",
-"/": "5a0496cac65eb79c6e3da73222b7be3f",
-"main.dart.js": "b5043bf8c8cb6d413d378cc5944c32a6",
-"manifest.json": "ec08f8a41d3702051bc1b9403407148a",
-"version.json": "9640df76fad238e2ee9ec97b2687fe91"
-};
-
+"index.html": "b9ee01d7f00145db3127d68177fc3f0c",
+"/": "b9ee01d7f00145db3127d68177fc3f0c",
+"main.dart.js": "8fbcba2b3864b3f27ac1eab2b372ea6f",
+"manifest.json": "c1746fe190a5cd8e6c4c48de3007b1d9",
+"version.json": "9640df76fad238e2ee9ec97b2687fe91",
+"_frame.html": "f414209db8aedbfef25e893e1876b040"};
 // The application shell files that are downloaded before a service worker can
 // start.
-const CORE = [
-  "main.dart.js",
+const CORE = ["main.dart.js",
 "index.html",
-"assets/AssetManifest.json",
+"flutter_bootstrap.js",
+"assets/AssetManifest.bin.json",
 "assets/FontManifest.json"];
+
 // During install, the TEMP cache is populated with the application shell files.
 self.addEventListener("install", (event) => {
   self.skipWaiting();
@@ -109,7 +158,6 @@ self.addEventListener("install", (event) => {
     })
   );
 });
-
 // During activate, the cache is populated with the temp files downloaded in
 // install. If this service worker is upgrading from one with a saved
 // MANIFEST, then use this to retain unchanged resource files.
@@ -131,6 +179,8 @@ self.addEventListener("activate", function(event) {
         await caches.delete(TEMP);
         // Save the manifest to make future upgrades efficient.
         await manifestCache.put('manifest', new Response(JSON.stringify(RESOURCES)));
+        // Claim client to enable caching on first launch
+        self.clients.claim();
         return;
       }
       var oldManifest = await manifest.json();
@@ -156,6 +206,8 @@ self.addEventListener("activate", function(event) {
       await caches.delete(TEMP);
       // Save the manifest to make future upgrades efficient.
       await manifestCache.put('manifest', new Response(JSON.stringify(RESOURCES)));
+      // Claim client to enable caching on first launch
+      self.clients.claim();
       return;
     } catch (err) {
       // On an unhandled exception the state of the cache cannot be guaranteed.
@@ -166,7 +218,6 @@ self.addEventListener("activate", function(event) {
     }
   }());
 });
-
 // The fetch handler redirects requests for RESOURCE files to the service
 // worker cache.
 self.addEventListener("fetch", (event) => {
@@ -206,7 +257,6 @@ self.addEventListener("fetch", (event) => {
     })
   );
 });
-
 self.addEventListener('message', (event) => {
   // SkipWaiting can be used to immediately activate a waiting service worker.
   // This will also require a page refresh triggered by the main worker.
@@ -219,7 +269,6 @@ self.addEventListener('message', (event) => {
     return;
   }
 });
-
 // Download offline will check the RESOURCES for all files not in the cache
 // and populate them.
 async function downloadOffline() {
@@ -240,7 +289,6 @@ async function downloadOffline() {
   }
   return contentCache.addAll(resources);
 }
-
 // Attempt to download the resource online before falling back to
 // the offline cache.
 function onlineFirst(event) {
